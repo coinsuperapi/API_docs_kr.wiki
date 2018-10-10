@@ -42,7 +42,7 @@ Exchange api는 무역센터에서 외부 개발자를 상대하여 제공하는
     "common":{
         "accesskey" : "1900000109",            // 통행증
         "sign":"sdfsdfa1231231sdfsdfsd"        // md5 보안설정 싸인
-        "timestamp":1500000000000,        //타임스탬프(밀리 초수)
+        "timestamp":"1500000000000",        //타임스탬프(밀리 초수)
     },
     "data":{
         ......                                //업무 요청 데이터
@@ -58,7 +58,7 @@ Exchange api는 무역센터에서 외부 개발자를 상대하여 제공하는
         "code":"1000",    // 상태코드
         "msg":"success",    // 귀환정보
         "data":{
-                    "timestamp":1500000000000, //시스템 타임스탬프(밀리 초수) 
+                    "timestamp":"1500000000000", //시스템 타임스탬프(밀리 초수) 
                     "result":{
                                 ....
                              }                  //시스템 귀환 결과
@@ -125,7 +125,7 @@ signValue = md5(string);
   "common":{	
     "accesskey":"zhangsan",
     "sign":"acd1761b47fb5d65c1ef9e644adba4fc",
-    "timestamp":1500000000000
+    "timestamp":"1500000000000"
   },
   "data":{
     "symbol":"BTC/USD",
@@ -254,7 +254,7 @@ POST
 {
     "common":{
         "accesskey" : "1900000109",            // 통행증
-        "timestamp": 1500000000000,            // 타임스탬프
+        "timestamp":"1500000000000",            // 타임스탬프
         "sign":"sdfsdfa1231231sdfsdfsd"        // MD5 보안 설정 서명
     },
     "data":{
@@ -271,20 +271,20 @@ POST
     "msg":"success",
     "data":{
 
-            "timestamp":1500000000000,
+            "timestamp":"1500000000000",
             "result":{
-                        "userNo":12345,
+                        "userNo":"12345",
                         "email":"demouser@demo.domain",
                         "asset"{
                                 "USD":
                                     {
-                                        "total":123,
-                                        "available": 12
+                                        "total":"123",
+                                        "available": "12"
                                     },
                                 "BTC": 
                                     {
-                                        "total":1234,
-                                        "available": 123
+                                        "total":"1234",
+                                        "available": "123"
                                     }
                                 ...
                              }
@@ -320,15 +320,15 @@ POST
 | 필드명        | 기입유형 | 묘사                    |
 | ---------- | ---- | --------------------- |
 | symbol     | 필수항목 | 거래쌍                   |
-| priceLimit | 필수항목 | 매입가격                  |
+| priceLimit | 필수항목 | 매입가격(문자열 유형)                  |
 | orderType  | 필수항목 | 의뢰유형은 MKT-시가,LMT-가격제한 |
-| quantity   | 필수항목 | 매입 수량                 |
-| amount     | 필수항목 | 금액                    |
+| quantity   | 필수항목 | 매입 수량(문자열 유형)                 |
+| amount     | 필수항목 | 금액(문자열 유형)                    |
 
 ```
 비고:
-1.만약 orderType=LMT, priceLimit, quantity는 사용자의 입력치이고 amount는 0이다.
-2.만약 orderType=MKT, priceLimit, quantity는 0이고 amount는 사용자 입력치이다.
+1.만약 orderType=LMT, priceLimit, quantity는 사용자의 입력치이고 amount는 "0"이다.
+2.만약 orderType=MKT, priceLimit, quantity는 "0"이고 amount는 사용자 입력치이다.
 ```
 
  응답 파라미터: 
@@ -345,15 +345,15 @@ POST
 {
     "common":{
         "accesskey" : "1900000109",            // 통행증
-        "timestamp": 1500000000000,            // 타임스탬프
+        "timestamp":"1500000000000",            // 타임스탬프
         "sign":"sdfsdfa1231231sdfsdfsd"        // MD5 보안설정 서명
     },
     "data":{
         "orderType":"LMT",
         "symbol":"ETC/BTC",
-        "priceLimit":12345.67, 
-        "amount":0,
-        "quantity":2.34
+        "priceLimit":"12345.67", 
+        "amount":"0",
+        "quantity":"2.34"
     }
 }
 ```
@@ -365,7 +365,7 @@ POST
     "code":"1000",
     "msg":"success",
     "data":{
-            "timestamp":1500000000000,
+            "timestamp":"1500000000000",
             "result":{
                         "orderNo":"2134123412" 
                      }
@@ -398,14 +398,14 @@ POST
 | 필드명        | 기입유형 | 묘사                    |
 | ---------- | ---- | --------------------- |
 | symbol     | 필수항목 | 거래쌍                   |
-| priceLimit | 필수항목 | 매입가격                  |
+| priceLimit | 필수항목 | 매입가격(문자열 유형)                  |
 | orderType  | 필수항목 | 의뢰유형은：MKT-시가,LMT-가격제한 |
-| quantity   | 필수항목 | 매출가격                  |
-| amount     | 필수항목 | 금액                    |
+| quantity   | 필수항목 | 매출가격(문자열 유형)                  |
+| amount     | 필수항목 | 금액(문자열 유형)                    |
 
 ```
 주의：
-1.매출시 amount파라미터의 값은 0이다
+1.매출시 amount파라미터의 값은 "0"이다
 ```
 
  응답 파라미터: 
@@ -422,15 +422,15 @@ POST
 {
     "common":{
         "accesskey" : "1900000109",            // 통행증
-        "timestamp": 1500000000000,            // 타임스탬프
+        "timestamp":"1500000000000",            // 타임스탬프
         "sign":"sdfsdfa1231231sdfsdfsd"        // MD5 보안설정 서명
     },
     "data":{
         "orderType":"LMT",
         "symbol":"ETC/BTC",
-        "priceLimit":12345.67, 
-        "amount":0,
-        "quantity":2.34
+        "priceLimit":"12345.67", 
+        "amount":"0",
+        "quantity":"2.34"
     }
 }
 ```
@@ -442,7 +442,7 @@ POST
     "code":"1000",
     "msg":"success",
     "data":{
-            "timestamp":1500000000000,
+            "timestamp":"1500000000000",
             "result":{
                         "orderNo":"2134123412"
                      }
@@ -490,7 +490,7 @@ POST
 {
     "common":{
         "accesskey" : "1900000109",            // 통행증
-        "timestamp": 1500000000000,            // 타임스탬프
+        "timestamp":"1500000000000",            // 타임스탬프
         "sign":"sdfsdfa1231231sdfsdfsd"        // MD5 보안설정 서명
     },
     "data":{
@@ -506,7 +506,7 @@ POST
     "code":"1000",
     "msg":"success",
     "data":{
-            "timestamp":1500000000000,
+            "timestamp":"1500000000000",
             "result":{
                         "operate":"success"
                      }
@@ -566,7 +566,7 @@ POST
 {
     "common":{
         "accesskey" : "1900000109",            // 통행증
-        "timestamp": 1500000000000,            // 타임스탬프
+        "timestamp":"1500000000000",            // 타임스탬프
         "sign":"sdfsdfa1231231sdfsdfsd"        // MD5 보안설정 서명
     },
     "data":{
@@ -582,7 +582,7 @@ POST
     "code":"1000",
     "msg":"success",
     "data":{
-            "timestamp":1500000000123,
+            "timestamp":"1500000000123",
             "result":[ 
                         {
                             "orderNo":"123412313",                 //의뢰 증서
@@ -595,8 +595,8 @@ POST
                             "amount":"0.00000000",               //의뢰 금액
                             "amountRemaining":"0.00000000",      //남은 금액
                             "fee":"0.00000000",                  //수속비
-                            "utcUpdate":1500000000000,           //최후 거래성립 타임스탬프
-                            "utcCreate":1500000000000,           //의뢰 타임스탬프
+                            "utcUpdate":"1500000000000",           //최후 거래성립 타임스탬프
+                            "utcCreate":"1500000000000",           //의뢰 타임스탬프
                             "state":"CANCEL"                  //의뢰증서 상태
                         },
                         ...
@@ -666,7 +666,7 @@ POST
 {
     "common":{
         "accesskey" : "1900000109",            // 통행증
-        "timestamp": 1500000000,            // 타임스탬프
+        "timestamp": "1500000000",            // 타임스탬프
         "sign":"sdfsdfa1231231sdfsdfsd"        // MD5 보안설정 서명
     },
     "data":{
@@ -680,10 +680,10 @@ POST
 
 ```
 {
-    "code":1000,
+    "code":"1000",
     "msg":"success",
     "data":{
-            "timestamp":1500000000,
+            "timestamp": "1500000000",
             "result":[
                         { 
                                     "orderNo":"213412341",                       //의뢰번호
@@ -692,18 +692,18 @@ POST
                                     "symbol":"ETC/BTC",                        //거래 화폐 종류
                                     "action":"SELL",                           //매매유형
                                     "orderType":"MKT",                         //의뢰 증서 유형
-                                    "fee":0.23,                                //수속비  
+                                    "fee":"0.23",                                //수속비  
                                     "quantityRemaining": "0.00000000",         //남은 금액
                                     "amount": "0.00000000",                    //의뢰 금액
                                     "amountRemaining": "0.00000000",           //남은 금액
                                     "state":"DEAL",                            //의뢰증서 상태
                                     "detail":[
                                                 {
-                                                    "dealNo":1584778236014006273, //거래 증서
+                                                    "dealNo":"1584778236014006273", //거래 증서
                                                     "matchType":"PASSIVE",        //매칭 유형
                                                     "price": "0.00213640",        //거래 가격
                                                     "volume": "0.42220000",       //거래 수량
-                                                    "utcDeal":123123412           //거래 시간
+                                                    "utcDeal":"123123412"           //거래 시간
                                                 },
                                                 ...
                                             ]    
@@ -757,12 +757,12 @@ POST
 {
     "common":{
         "accesskey" : "1900000109",            // 통행증
-        "timestamp": 1500000000000,            // 타임스탬프
+        "timestamp":"1500000000000",            // 타임스탬프
         "sign":"sdfsdfa1231231sdfsdfsd"        // MD5 보안설정 서명
     },
     "data":{
         "symbol":"ETC/BTC",                  //  거래쌍
-      	"num":1000						   //돌아온 증서량(최대로 1000을 초과하지 않는다)
+      	"num":"1000"						   //돌아온 증서량(최대로 1000을 초과하지 않는다)
     }
 }
 ```
@@ -774,7 +774,7 @@ POST
     "code":"1000",
     "msg":"success",
     "data":{
-            "timestamp":1500000000000,
+            "timestamp":"1500000000000",
             "result":[
                   "1603147161792831491",
                   "1603147093327106049",
@@ -830,7 +830,7 @@ POST
 {
     "common":{
         "accesskey" : "1900000109",            // 통행증
-        "timestamp": 1500000000000,            // 타임스탬프
+        "timestamp":"1500000000000",            // 타임스탬프
         "sign":"sdfsdfa1231231sdfsdfsd"        // MD5 보안설정 서명
     },
     "data":{
@@ -846,7 +846,7 @@ POST
     "code":"1000",
     "msg":"success",
     "data":{
-        "timestamp":1500000000000,
+        "timestamp":"1500000000000",
         "result":{
                     "asks":[
                         {
@@ -911,12 +911,12 @@ POST
 {
     "common":{
         "accesskey" : "1900000109",            // 통행증
-        "timestamp": 1500000000000,            // 타임스탬프
+        "timestamp":"1500000000000",            // 타임스탬프
         "sign":"sdfsdfa1231231sdfsdfsd"        // MD5 보안설정 서명
     },
     "data":{
         "symbol":"ETC/BTC",                  //  의뢰 증서 목록 문자열
-        "num":50                             //  요구수
+        "num":"50"                             //  요구수
     }
 }
 ```
@@ -928,7 +928,7 @@ POST
     "code":"1000",
     "msg":"success",
     "data":{
-        "timestamp":1500000000000,
+        "timestamp":"1500000000000",
         "result":{
                     "asks":[{"limitPrice":"123.00000000","quantity":"161.1300"},...],
                     "bids":[{"limitPrice":"86.06000000","quantity":"0.7800"},..],
@@ -983,12 +983,12 @@ POST
 {
     "common":{
         "accesskey" : "1900000109",            // 통행증
-        "timestamp": 1500000000000,            // 타임스탬프
+        "timestamp":"1500000000000",            // 타임스탬프
         "sign":"sdfsdfa1231231sdfsdfsd"        // MD5 보안설정 서명
     },
     "data":{
         "symbol":"ETC/BTC",                  //  거래쌍
-        "num":300                            //  요구 조항수
+        "num":"300"                            //  요구 조항수
     }
 }
 ```
@@ -1000,7 +1000,7 @@ POST
     "code":"1000",
     "msg":"success",
     "data":{
-            "timestamp":1500000000000,
+            "timestamp":"1500000000000",
             "result":[
                             {
                               "close": "0.00205900",
@@ -1008,7 +1008,7 @@ POST
                               "low": "0.00205340",
                               "open": "0.00205660",
                               "volume": "100.1218",
-                              "timestamp": 1500000000000
+                              "timestamp":"1500000000000"
                             },
                             ...
                       ]
@@ -1059,7 +1059,7 @@ POST
 {
     "common":{
         "accesskey" : "1900000109",            // 통행증
-        "timestamp": 1500000000000,            // 타임스탬프
+        "timestamp":"1500000000000",            // 타임스탬프
         "sign":"sdfsdfa1231231sdfsdfsd"        // MD5 보안설정 서명
     },
     "data":{
@@ -1075,13 +1075,13 @@ POST
     "code":"1000",
     "msg":"success",
     "data":{
-            "timestamp":1500000000000,
+            "timestamp":"1500000000000",
             "result":[
                   {
                   "price": "0.00212320",
                   "tradeType": "SELL",
                   "volume": "0.3499",
-                  "timestamp": 1500000000000
+                  "timestamp":"1500000000000"
                   },
                   ...
              ]
@@ -1132,7 +1132,7 @@ POST
 {
     "common":{
         "accesskey" : "1900000109",            // 통행증
-        "timestamp": 1500000000000,            // 타임스탬프
+        "timestamp":"1500000000000",            // 타임스탬프
         "sign":"sdfsdfa1231231sdfsdfsd"        // MD5 보안설정 서명
     },
   "data":{
@@ -1148,7 +1148,7 @@ POST
     "code":"1000",
     "msg":"success",
     "data":{
-            "timestamp":1500000000000,
+            "timestamp":"1500000000000",
             "result":[
                 {
                   "symbol": "BTC/USD",						//거래쌍
