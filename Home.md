@@ -731,7 +731,7 @@ POST
 | orderType         | 의뢰유형은 MKT-시가,LMT-가격제한                    |
 | fee               | 거래 수속비                                   |
 | state             | 의뢰증서 상태  UNDEAL: 미성립，PARTDEAL: 부분 성립，DEAL: 완전 성립，CANCEL:  이미 취소 |
-| matchType         | 매칭 유형：PASSIVE- 피동적인 매칭，ACTIVE- 주동적인 매칭   |
+| matchType         | 매칭 유형：MAKER- 피동적인 매칭，TAKER- 주동적인 매칭   |
 | symbol            | 거래쌍                                      |
 | detail            | 거래명세                                     |
 | utcDeal           | 타임스탬프(밀리 초수)                             |
@@ -775,7 +775,7 @@ POST
                                     "state":"DEAL",                            //의뢰증서 상태
                                     "detail":[
                                                 {
-                                                    "matchType":"PASSIVE",        //매칭 유형
+                                                    "matchType":"MAKER",        //매칭 유형
                                                     "price": "0.00213640",        //거래 가격
                                                     "volume": "0.42220000",       //거래 수량
                                                     "utcDeal":"123123412"           //거래 시간
