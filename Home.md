@@ -86,7 +86,7 @@ Exchange api는 무역센터에서 외부 개발자를 상대하여 제공하는
 5. 목전 symbol를 지지하며 [거래가능한 무역 목록] 인터페이스로 조회하세요.
 ```
 
-파라미터 서명 규범
+[API 키 가져 오기](https://www.coinsuper.com/setting/apiCenter)
 
 ##### 서명묘사 
 
@@ -730,8 +730,9 @@ POST
 | action            | 매매유형 SELL-팔다,BUY-사다                      |
 | orderType         | 의뢰유형은 MKT-시가,LMT-가격제한                    |
 | fee               | 거래 수속비                                   |
+| feeCurrency       | 거래 수수료 통화                                |
 | state             | 의뢰증서 상태  UNDEAL: 미성립，PARTDEAL: 부분 성립，DEAL: 완전 성립，CANCEL:  이미 취소 |
-| matchType         | 매칭 유형：MAKER- 피동적인 매칭，TAKER- 주동적인 매칭   |
+| matchType         | 매칭 유형：MAKER- 피동적인 매칭，TAKER- 주동적인 매칭      |
 | symbol            | 거래쌍                                      |
 | detail            | 거래명세                                     |
 | utcDeal           | 타임스탬프(밀리 초수)                             |
@@ -778,7 +779,9 @@ POST
                                                     "matchType":"MAKER",        //매칭 유형
                                                     "price": "0.00213640",        //거래 가격
                                                     "volume": "0.42220000",       //거래 수량
-                                                    "utcDeal":"123123412"           //거래 시간
+                                                    "utcDeal":"123123412",        //거래 시간
+                                                    "fee":"0.01",				   
+                          						  "feeCurrency":"BTC"
                                                 },
                                                 ...
                                             ]    
@@ -908,6 +911,7 @@ POST
 | amount            | 주문 금액                                    |
 | amountRemaining   | 남은 금액                                    |
 | fee               | 수수료                                      |
+| feeCurrency       | 거래 수수료 통화                                |
 | symbol            | 거래 페어                                    |
 | utcUpdate         | 마지막 거래 타임 스탬프 (밀리 초)                     |
 | utcCreate         | 주문 타임 스탬프 (밀리 초)                         |
@@ -965,14 +969,18 @@ POST
                                       "matchType": "ACTIVE",
                                       "price": "0.00001000",
                                       "utcDeal": "1500000000000",
-                                      "volume": "1.4266"
+                                      "volume": "1.4266",
+                                      "fee":"0.01",				   
+                          			 "feeCurrency":"BTC"
                                   },
                                   {
                                       "dealNo": "24234212312",
                                       "matchType": "PASSIVE",
                                       "price": "0.00001000",
                                       "utcDeal": "1500000000000",
-                                      "volume": "0.00001000"
+                                      "volume": "0.00001000",
+                                      "fee":"0.01",				   
+                          			 "feeCurrency":"BTC"
                                   }
                               ],
                         },
@@ -1012,19 +1020,21 @@ POST
 
  응답 파라미터: 
 
-| 필드명       | 묘사                                       |
-| --------- | ---------------------------------------- |
-| timestamp | 타임 스탬프 (밀리 초)                            |
-| result    | 반환 결과                                    |
-| orderNo   | 주문번호                                     |
-| action    | 매매유형 SELL-매수, BUY-매도                     |
-| orderType | 주문 유형 MKT-시장가, LMT-제한 가격                 |
-| symbol    | 거래 페어                                    |
-| matchType | 매치유형 (Match Type): PASSIVE-피동 매치, ACTIVE-능동 매치 |
-| dealNo    | 거래 주문번호                                  |
-| volume    | 거래량                                      |
-| price     | 거래 가격                                    |
-| utcDeal   | 거래 타임 스탬프 (밀리 초)                         |
+| 필드명         | 묘사                                       |
+| ----------- | ---------------------------------------- |
+| timestamp   | 타임 스탬프 (밀리 초)                            |
+| result      | 반환 결과                                    |
+| orderNo     | 주문번호                                     |
+| action      | 매매유형 SELL-매수, BUY-매도                     |
+| orderType   | 주문 유형 MKT-시장가, LMT-제한 가격                 |
+| symbol      | 거래 페어                                    |
+| matchType   | 매치유형 (Match Type): PASSIVE-피동 매치, ACTIVE-능동 매치 |
+| dealNo      | 거래 주문번호                                  |
+| volume      | 거래량                                      |
+| price       | 거래 가격                                    |
+| fee         | 거래 수속비                                   |
+| feeCurrency | 거래 수수료 통화                                |
+| utcDeal     | 거래 타임 스탬프 (밀리 초)                         |
 
  요청사례：
 
@@ -1061,7 +1071,9 @@ POST
                           "action":"SELL",              //매매 유형
                           "price": "0.00213640",        //거래 가격
                           "volume": "0.42220000",       //거래량
-                          "utcDeal": "123123412"        //거래 시간
+                          "utcDeal": "123123412",        //거래 시간
+                          "fee":"0.01",				   
+                          "feeCurrency":"BTC"			
                         },
                         ...
 
