@@ -170,6 +170,7 @@ signValue = md5(string);
 | 3019 | orderNo num is more than the max setting |
 | 3020 | price out of range                       |
 | 3021 | order has canceled                       |
+| 3027 | this symbol's API trading channel is not available |
 
 ------
 
